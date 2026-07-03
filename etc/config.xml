@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <logcleaner>
+            <general>
+                <enabled>1</enabled>
+                <dry_run>0</dry_run>
+            </general>
+            <cleanup>
+                <retention_days>7</retention_days>
+                <mode>truncate</mode>
+                <file_patterns>*.log</file_patterns>
+                <include_subdirectories>1</include_subdirectories>
+                <excluded_files>logcleaner.log</excluded_files>
+            </cleanup>
+            <cron>
+                <schedule>0 0 * * 0</schedule>
+            </cron>
+            <notification>
+                <enabled>1</enabled>
+                <sender>general</sender>
+                <template>logcleaner_notification_template</template>
+            </notification>
+        </logcleaner>
+    </default>
+</config>

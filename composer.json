@@ -1,0 +1,28 @@
+{
+    "name": "rakeshjakhar/module-log-cleaner-pro",
+    "description": "Magento 2 Log Cleaner Pro - Scheduled cleanup of Magento var/log files with configurable retention, cleanup mode, and an admin email report.",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "version": "1.0.1",
+
+    "authors": [
+        {
+            "name": "Rakesh Jakhar",
+            "email": "rakesh.jakhar1986@gmail.com"
+        }
+    ],
+
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "103.0.*"
+    },
+
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "RakeshJakhar\\LogCleaner\\": ""
+        }
+    }
+}

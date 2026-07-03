@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="logcleaner" translate="label" sortOrder="500" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Log Cleaner</label>
+            <tab>advanced</tab>
+            <resource>RakeshJakhar_LogCleaner::config</resource>
+
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General Settings</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Log Cleaner</label>
+                    <comment>Turns the scheduled var/log cleanup on or off.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="dry_run" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Dry Run Mode</label>
+                    <comment>When enabled, the cron only scans and reports what would be cleaned - no files are modified.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="cleanup" translate="label" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Cleanup Settings</label>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Retention Period (Days)</label>
+                    <comment>Only log files older than this many days are cleaned. Use 0 to clean every matching file regardless of age.</comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+                <field id="mode" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cleanup Mode</label>
+                    <comment>Truncate keeps the file (safe for logs Magento currently has open for writing) and only empties its contents. Delete removes the file entirely.</comment>
+                    <source_model>RakeshJakhar\LogCleaner\Model\Config\Source\Mode</source_model>
+                </field>
+                <field id="file_patterns" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>File Patterns</label>
+                    <comment>Comma-separated glob patterns matched against file names inside var/log, e.g. *.log,*.log.*</comment>
+                </field>
+                <field id="include_subdirectories" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Include Subdirectories</label>
+                    <comment>Also clean matching files inside subfolders of var/log (e.g. var/log/report).</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="excluded_files" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Excluded File Names</label>
+                    <comment>Comma-separated file names to always skip. logcleaner.log is always excluded automatically.</comment>
+                </field>
+            </group>
+
+            <group id="cron" translate="label" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Cron Schedule</label>
+                <field id="schedule" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Expression</label>
+                    <comment>Standard cron syntax (minute hour day-of-month month day-of-week). Default "0 0 * * 0" runs weekly, Sunday at midnight.</comment>
+                </field>
+            </group>
+
+            <group id="notification" translate="label" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Email Notification</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Send Notification Email</label>
+                    <comment>Send a summary email to the recipient below after each cleanup run.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="recipient_email" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Recipient Email</label>
+                    <comment>Leave blank to use the store's General Contact email (Stores > Configuration > General > Store Email Addresses).</comment>
+                    <validate>validate-emails</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="sender" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="template" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

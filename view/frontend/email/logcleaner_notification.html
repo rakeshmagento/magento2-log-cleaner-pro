@@ -1,0 +1,72 @@
+<!--@subject Log Cleaner: Weekly Cleanup Report for {{var store_name}} @-->
+<!--@vars {
+"var store_name":"Store Name",
+"var dry_run":"Dry Run Flag",
+"var scanned":"Files Scanned",
+"var cleaned":"Files Cleaned",
+"var skipped":"Files Skipped",
+"var bytes_freed_human":"Space Freed",
+"var duration_seconds":"Duration Seconds",
+"var error_count":"Error Count",
+"var finished_at":"Finished At"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table style="width:100%;font-family:Arial,Helvetica,sans-serif;color:#333333;">
+    <tr>
+        <td style="padding:0 0 16px 0;">
+            <h2 style="margin:0;color:#1c2b39;">Log Cleaner &mdash; Cleanup Report</h2>
+            <p style="margin:8px 0 0 0;">Store: <strong>{{var store_name}}</strong></p>
+            <p style="margin:0;">Finished at: <strong>{{var finished_at}}</strong></p>
+            {{if dry_run}}
+            <p style="margin:12px 0 0 0;padding:10px;background:#fff8e5;border:1px solid #f0c36d;color:#6f4b00;">
+                This run was a <strong>dry run</strong> - no files were modified. The figures below show what
+                would have been cleaned.
+            </p>
+            {{/if}}
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:16px 0;border-top:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;">
+            <table style="width:100%;border-collapse:collapse;">
+                <tr>
+                    <td style="padding:6px 0;color:#666666;">Files scanned</td>
+                    <td style="padding:6px 0;text-align:right;font-weight:bold;">{{var scanned}}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 0;color:#666666;">Files cleaned</td>
+                    <td style="padding:6px 0;text-align:right;font-weight:bold;">{{var cleaned}}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 0;color:#666666;">Files skipped</td>
+                    <td style="padding:6px 0;text-align:right;font-weight:bold;">{{var skipped}}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 0;color:#666666;">Disk space freed</td>
+                    <td style="padding:6px 0;text-align:right;font-weight:bold;color:#2e7d32;">{{var bytes_freed_human}}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 0;color:#666666;">Duration</td>
+                    <td style="padding:6px 0;text-align:right;font-weight:bold;">{{var duration_seconds}}s</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    {{if error_count}}
+    <tr>
+        <td style="padding:16px 0 0 0;">
+            <p style="margin:0;padding:10px;background:#fdecea;border:1px solid #f5c6cb;color:#a4181f;">
+                <strong>{{var error_count}}</strong> file(s) could not be cleaned. See
+                <code>var/log/logcleaner.log</code> on the server for details.
+            </p>
+        </td>
+    </tr>
+    {{/if}}
+    <tr>
+        <td style="padding:16px 0 0 0;color:#999999;font-size:12px;">
+            This is an automated message from the RakeshJakhar_LogCleaner module.
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

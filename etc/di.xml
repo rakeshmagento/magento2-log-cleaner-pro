@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Dedicated logger writing to var/log/logcleaner.log (excluded from cleanup targets by default) -->
+    <virtualType name="RakeshJakhar\LogCleaner\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/logcleaner.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="RakeshJakhar\LogCleaner\Logger\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">logcleaner</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">RakeshJakhar\LogCleaner\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="RakeshJakhar\LogCleaner\Model\LogCleaner">
+        <arguments>
+            <argument name="logger" xsi:type="object">RakeshJakhar\LogCleaner\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="RakeshJakhar\LogCleaner\Cron\CleanLogs">
+        <arguments>
+            <argument name="logger" xsi:type="object">RakeshJakhar\LogCleaner\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="RakeshJakhar\LogCleaner\Model\EmailNotifier">
+        <arguments>
+            <argument name="logger" xsi:type="object">RakeshJakhar\LogCleaner\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="RakeshJakhar\LogCleaner\Console\Command\RunCommand">
+        <arguments>
+            <argument name="logger" xsi:type="object">RakeshJakhar\LogCleaner\Logger\Logger</argument>
+        </arguments>
+    </type>
+
+    <!-- bin/magento logcleaner:run -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="logcleaner_run" xsi:type="object">RakeshJakhar\LogCleaner\Console\Command\RunCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
