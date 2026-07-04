@@ -41,3 +41,20 @@ bin/magento module:enable RakeshJakhar_LogCleaner
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
+## Screenshots
+
+### 1.Admin Configuration
+![Admin Configuration](https://github.com/rakeshmagento/readme-assets/blob/main/log-cleaner-pro/admin-configuration-1.png)
+
+![Admin Configuration](https://github.com/rakeshmagento/readme-assets/blob/main/log-cleaner-pro/admin-configuration-2.png)
+
+### Admin Menu Access
+`System -> Configuration -> Advanced -> Log Cleaner`
+
+![Admin Menu Access](https://github.com/rakeshmagento/readme-assets/blob/main/log-cleaner-pro/admin-navigation.png)
+
+### CLI Command
+![Email Alerts](https://github.com/rakeshmagento/readme-assets/blob/main/log-cleaner-pro/cli-command.png)
+
+### Email Alerts
+![Email Alerts](https://github.com/rakeshmagento/readme-assets/blob/main/log-cleaner-pro/email-alerts.png)
